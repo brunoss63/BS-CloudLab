@@ -59,6 +59,48 @@ The virtual network uses the private IPv4 address space `10.20.0.0/16`, initiall
 
 Each subnet has an independent Network Security Group.
 
+
+### 2.3 Diagrama da arquitetura / Architecture Diagram
+
+**PT-BR**
+
+Diagrama da infraestrutura de rede implantada no Microsoft Azure para a Veltrix Group.
+
+**EN**
+
+Network infrastructure diagram deployed in Microsoft Azure for Veltrix Group.
+
+```mermaid
+flowchart TB
+    subgraph AZ["Microsoft Azure — Brazil South"]
+        subgraph VNET["vnet-veltrix-br-prod-01 | 10.20.0.0/16"]
+            subgraph WORK["Workload | 10.20.10.0/24"]
+                WNSG["nsg-veltrix-workload-br"]
+                W["Workloads<br/>Not deployed"]
+            end
+
+            subgraph MGMT["Management | 10.20.20.0/24"]
+                MNSG["nsg-veltrix-management-br"]
+                M["Management resources<br/>Not deployed"]
+            end
+        end
+    end
+
+    WORK -->|"Deny — Priority 100"| MGMT
+    MGMT -->|"Default AllowVnetInBound — Priority 65000"| WORK
+
+    classDef security fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef pending fill:#f3f4f6,stroke:#6b7280,color:#374151
+    class WNSG,MNSG security
+    class W,M pending
+```
+
+**Observação / Note:**
+
+As setas representam as políticas configuradas, não testes de conectividade realizados. Os workloads ainda não foram implantados.
+
+The arrows represent configured policies, not completed connectivity tests. Workloads have not yet been deployed.
+
 ---
 
 ## 3. Configuração de segurança / Security Configuration
