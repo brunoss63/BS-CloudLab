@@ -1,135 +1,176 @@
-# Architecture — BS CloudLab
+# BS CloudLab — Architecture
 
 ## 🇧🇷 Português
 
-### 1. Objetivo
+### 1. Visão geral
 
-Este documento apresenta a arquitetura lógica planejada para o BS CloudLab, identificando os principais componentes tecnológicos, suas responsabilidades e possíveis relações.
+O BS CloudLab utiliza o ecossistema Microsoft como base para desenvolver e demonstrar soluções práticas de Cloud Computing e infraestrutura corporativa.
 
-A arquitetura será evoluída conforme os módulos forem implementados e validados.
+A arquitetura será construída de forma incremental, por meio de projetos independentes que posteriormente serão integrados em um ambiente corporativo de laboratório.
 
-### 2. Visão arquitetural
+**Plataforma principal:** Microsoft Azure.
 
-O laboratório utilizará o ecossistema Microsoft como base tecnológica, com Microsoft Azure como plataforma inicial de Cloud Computing.
+### 2. Domínios técnicos
 
-A arquitetura será organizada em domínios:
+A arquitetura está organizada em seis domínios:
 
-| Domínio | Responsabilidade | Tecnologias previstas |
+| Domínio | Responsabilidade | Tecnologias |
 |---|---|---|
-| Identity | Gerenciamento de identidades e acessos | Microsoft Entra ID |
-| Networking | Conectividade e segmentação de redes | Azure VNet, Subnets, NSG |
-| Compute | Recursos de processamento | Azure Virtual Machines |
-| Storage | Armazenamento de dados e arquivos | Azure Storage |
-| Endpoint Management | Gerenciamento de dispositivos | Microsoft Intune |
-| Security & Operations | Segurança, monitoramento e operação | RBAC, Azure Monitor, Compliance |
-| Documentation | Versionamento e documentação técnica | Git, GitHub, Markdown |
+| Cloud Governance | Organização, governança e custos | Azure Resource Manager, Resource Groups, Tags |
+| Networking | Conectividade e segmentação de rede | Azure VNet, Subnets, NSG |
+| Identity & Access | Identidade e controle de acesso | Microsoft Entra ID, RBAC |
+| Compute & Storage | Processamento e armazenamento | Azure Virtual Machines, Azure Storage |
+| Endpoint Management | Gerenciamento de dispositivos | Microsoft Intune, Windows 11 |
+| Security & Operations | Segurança, monitoramento e administração | Azure Monitor, PowerShell |
 
-### 3. Relação entre os componentes
+### 3. Visão lógica da arquitetura
 
-Os componentes serão estudados e implementados de forma progressiva.
+```text
+                 BS CloudLab
+                      |
+                Microsoft Azure
+                      |
+        +-------------+-------------+
+        |             |             |
+    Governance    Networking    Identity
+        |             |             |
+    Resource      Virtual        Entra ID
+    Groups        Network        RBAC
+    Tags          Subnets
+    Cost          NSG
+    Management
+        |
+        +-----------------------------+
+        |                             |
+     Compute                       Storage
+        |                             |
+   Virtual Machines              Azure Storage
+        |
+   Security & Operations
+        |
+   Azure Monitor / PowerShell
 
-Exemplos de relações arquiteturais planejadas:
+        Endpoint Management
+                 |
+              Intune
+                 |
+             Windows 11
+```
 
-- Os recursos computacionais poderão utilizar redes virtuais e sub-redes para conectividade.
-- Network Security Groups poderão controlar o tráfego de rede.
-- O Microsoft Entra ID será utilizado para estudar identidade e controle de acesso.
-- O RBAC será explorado para controlar permissões sobre recursos Azure.
-- O Microsoft Intune será utilizado para estudar gerenciamento e conformidade de dispositivos.
-- O Azure Monitor poderá apoiar atividades de monitoramento e diagnóstico.
+*Diagrama conceitual. As conexões e integrações serão implementadas e validadas ao longo dos projetos.*
 
-Essas integrações serão avaliadas conforme os requisitos de cada implementação.
-
-### 4. Princípios arquiteturais
-
-- Segurança desde o planejamento (*Security by Design*).
-- Princípio do menor privilégio (*Least Privilege*).
-- Segmentação de redes.
-- Controle de custos.
-- Organização e padronização de recursos.
-- Monitoramento e rastreabilidade.
-- Documentação contínua.
-
-### 5. Estratégia de implementação
+### 4. Estratégia de implementação
 
 A arquitetura será desenvolvida em quatro etapas:
 
-1. Cloud Foundation — fundamentos, organização e serviços básicos do Azure.
-2. Identity & Modern Workplace — identidade, dispositivos e gerenciamento de endpoints.
-3. Cloud Infrastructure — redes, processamento, armazenamento e monitoramento.
-4. Integrated Environment — integração e validação dos componentes.
+**Etapa 01 — Infrastructure Foundation**
+- Organização dos recursos Azure.
+- Estrutura de rede e segmentação.
+- Controles de segurança.
+- Governança e custos.
 
-### 6. Estado atual
+**Etapa 02 — Identity & Endpoint Management**
+- Estrutura de identidade.
+- Controle de permissões.
+- Gerenciamento de dispositivos.
+- Políticas de segurança e conformidade.
 
-**Status: Arquitetura conceitual — planejada.**
+**Etapa 03 — Cloud Infrastructure Operations**
+- Provisionamento de recursos.
+- Administração de sistemas.
+- Armazenamento.
+- Monitoramento e automação.
 
-Os componentes descritos neste documento representam o escopo arquitetural pretendido. Não significa que os serviços já estejam implantados ou configurados.
+**Etapa 04 — Integrated Environment**
+- Integração dos domínios.
+- Validação de conectividade e permissões.
+- Testes operacionais.
+- Documentação da arquitetura final.
 
-A arquitetura será atualizada após decisões técnicas e implementações relevantes.
+### 5. Segurança e governança
+
+Os seguintes princípios serão aplicados durante a implementação:
+
+- Least Privilege: conceder somente as permissões necessárias.
+- Network Segmentation: separar componentes por função.
+- Security by Design: considerar segurança desde o planejamento.
+- Cost Management: avaliar custos antes e durante o provisionamento.
+- Documentation: registrar configurações e decisões técnicas.
+- Credential Protection: não armazenar senhas, tokens ou segredos no GitHub.
+
+### 6. Ambiente e ferramentas
+
+| Componente | Ferramenta |
+|---|---|
+| Cloud Platform | Microsoft Azure |
+| Identity | Microsoft Entra ID |
+| Endpoint Management | Microsoft Intune |
+| Operating System | Windows 11 |
+| Scripting | PowerShell |
+| Version Control | Git |
+| Repository | GitHub |
+
+A utilização de serviços específicos dependerá de disponibilidade, licenciamento e avaliação de custos.
+
+### 7. Estado da arquitetura
+
+**Status atual:** Planned / Conceptual.
+
+Esta documentação representa a arquitetura pretendida. Ela não significa que os recursos estejam provisionados ou que as integrações estejam funcionando.
+
+As alterações serão registradas conforme a implementação e validação dos projetos.
 
 ---
 
 ## 🇺🇸 English
 
-### 1. Purpose
+### 1. Overview
 
-This document describes the planned logical architecture of BS CloudLab, identifying its main technology components, responsibilities, and potential relationships.
+BS CloudLab uses the Microsoft ecosystem as its foundation to build and demonstrate practical Cloud Computing and enterprise infrastructure solutions.
 
-The architecture will evolve as the project modules are implemented and validated.
+The architecture will evolve incrementally through independent projects that will eventually be integrated into a laboratory enterprise environment.
 
-### 2. Architectural overview
+**Primary platform:** Microsoft Azure.
 
-The lab will use the Microsoft ecosystem as its technology foundation, with Microsoft Azure as its initial Cloud Computing platform.
+### 2. Technical domains
 
-The architecture will be organized into the following domains:
-
-| Domain | Responsibility | Planned technologies |
+| Domain | Responsibility | Technologies |
 |---|---|---|
-| Identity | Identity and access management | Microsoft Entra ID |
+| Cloud Governance | Resource organization, governance, and cost management | Azure Resource Manager, Resource Groups, Tags |
 | Networking | Network connectivity and segmentation | Azure VNet, Subnets, NSG |
-| Compute | Computing resources | Azure Virtual Machines |
-| Storage | Data and file storage | Azure Storage |
-| Endpoint Management | Device management | Microsoft Intune |
-| Security & Operations | Security, monitoring, and operations | RBAC, Azure Monitor, Compliance |
-| Documentation | Version control and technical documentation | Git, GitHub, Markdown |
+| Identity & Access | Identity and access control | Microsoft Entra ID, RBAC |
+| Compute & Storage | Computing and data storage | Azure Virtual Machines, Azure Storage |
+| Endpoint Management | Device management | Microsoft Intune, Windows 11 |
+| Security & Operations | Security, monitoring, and administration | Azure Monitor, PowerShell |
 
-### 3. Component relationships
-
-Components will be studied and implemented progressively.
-
-Examples of planned architectural relationships:
-
-- Compute resources may use virtual networks and subnets for connectivity.
-- Network Security Groups may control network traffic.
-- Microsoft Entra ID will be used to study identity and access management.
-- RBAC will be explored to control permissions over Azure resources.
-- Microsoft Intune will be used to study device management and compliance.
-- Azure Monitor may support monitoring and troubleshooting activities.
-
-These integrations will be evaluated according to each implementation's requirements.
-
-### 4. Architectural principles
-
-- Security by Design.
-- Least Privilege.
-- Network segmentation.
-- Cost management.
-- Resource organization and standardization.
-- Monitoring and traceability.
-- Continuous documentation.
-
-### 5. Implementation strategy
+### 3. Implementation strategy
 
 The architecture will be developed in four stages:
 
-1. Cloud Foundation — fundamentals, organization, and basic Azure services.
-2. Identity & Modern Workplace — identity, devices, and endpoint management.
-3. Cloud Infrastructure — networking, compute, storage, and monitoring.
-4. Integrated Environment — component integration and validation.
+1. **Infrastructure Foundation:** resource organization, networking, security, governance, and cost management.
+2. **Identity & Endpoint Management:** identity structure, access control, device management, and compliance.
+3. **Cloud Infrastructure Operations:** compute, storage, monitoring, administration, and automation.
+4. **Integrated Environment:** integration, operational validation, security testing, and final documentation.
 
-### 6. Current status
+### 4. Security and governance principles
 
-**Status: Conceptual architecture — planned.**
+- Least Privilege.
+- Network Segmentation.
+- Security by Design.
+- Cost Management.
+- Technical Documentation.
+- Credential Protection.
 
-The components described in this document represent the intended architectural scope. This does not mean that the services have already been deployed or configured.
+### 5. Environment and tools
 
-The architecture will be updated following relevant technical decisions and implementations.
+Microsoft Azure, Microsoft Entra ID, Microsoft Intune, Windows 11, PowerShell, Git, and GitHub.
+
+Service availability and licensing requirements will be evaluated before implementation.
+
+### 6. Architecture status
+
+**Current status:** Planned / Conceptual.
+
+This document describes the target architecture. It does not indicate that resources have already been deployed or integrations validated.
+
+The architecture will be updated as projects are implemented and tested.
