@@ -1,275 +1,190 @@
-# Project Roadmap — BS CloudLab
+# BS CloudLab — Technical Roadmap
 
 ## 🇧🇷 Português
 
-### 1. Objetivo
+### Objetivo
 
-Este documento estabelece o planejamento de evolução do BS CloudLab, definindo fases, prioridades, dependências e critérios de conclusão.
+Este roadmap define a evolução do BS CloudLab por meio de projetos técnicos práticos. Cada projeto deverá demonstrar capacidade de planejamento, implementação, configuração, administração, troubleshooting e validação de soluções de infraestrutura e Cloud Computing.
 
-O desenvolvimento seguirá uma abordagem incremental, priorizando compreensão técnica, implementação prática e documentação.
+O foco não é produzir conteúdo teórico, mas construir soluções técnicas documentadas e reproduzíveis.
 
-### 2. Roadmap geral
+### Project 01 — Azure Infrastructure Foundation
 
-| Fase | Módulo | Status |
-|---|---|---|
-| 01 | Cloud Foundation | Planejado |
-| 02 | Identity & Modern Workplace | Planejado |
-| 03 | Cloud Infrastructure | Planejado |
-| 04 | Integrated Environment | Planejado |
+**Objetivo:** projetar e implementar a base de infraestrutura de uma organização no Microsoft Azure.
 
-### 3. Fase 01 — Cloud Foundation
+**Cenário:** uma empresa precisa estruturar seu ambiente inicial na nuvem, estabelecendo organização de recursos, segmentação de rede, controles de segurança e governança.
 
-**Objetivo:** compreender os fundamentos de Cloud Computing e estabelecer a base de organização e governança no Microsoft Azure.
+**Implementações previstas:**
+- Organização de recursos com Resource Groups.
+- Definição de nomenclatura e tags.
+- Planejamento e implementação de uma Virtual Network (VNet).
+- Criação e segmentação de subnets.
+- Configuração de Network Security Groups (NSGs).
+- Definição de regras de tráfego de rede.
+- Configuração de governança e acompanhamento de custos.
 
-**Escopo técnico:**
-- Conceitos de Cloud Computing.
-- Modelos IaaS, PaaS e SaaS.
-- Modelos de implantação: Public, Private e Hybrid Cloud.
-- Regiões e Availability Zones.
-- Azure Resource Groups e Resource Manager.
-- Azure Virtual Network e Subnets.
-- Network Security Groups.
-- Azure Storage.
-- Segurança, governança e controle de custos.
+**Evidências técnicas:**
+- Arquitetura de rede implementada.
+- Configurações dos recursos.
+- Regras de segurança documentadas.
+- Testes de conectividade e validação das regras.
+- Registro de decisões técnicas e resultados.
 
-**Entregas esperadas:**
-- Documentação dos principais conceitos.
-- Diagramas da arquitetura inicial.
-- Planejamento de organização dos recursos Azure.
-- Implementações práticas selecionadas e validadas.
+**Status:** Planned.
 
-**Alinhamento de estudos:** Microsoft AZ-900.
+---
 
-### 4. Fase 02 — Identity & Modern Workplace
+### Project 02 — Identity & Endpoint Management
 
-**Objetivo:** estudar gerenciamento de identidades, acessos e dispositivos em ambientes Microsoft.
+**Objetivo:** implementar uma estrutura de identidade, controle de acesso e gerenciamento de dispositivos utilizando tecnologias Microsoft.
 
-**Escopo técnico:**
-- Microsoft Entra ID.
-- Usuários, grupos e funções.
-- Authentication e MFA.
-- Role-Based Access Control (RBAC).
-- Microsoft Intune.
-- Device Enrollment.
-- Device Compliance.
-- Endpoint Management.
-- Windows Autopilot.
+**Cenário:** uma organização precisa controlar o acesso dos usuários aos recursos corporativos e estabelecer uma estratégia de gerenciamento de endpoints.
 
-**Entregas esperadas:**
-- Documentação de identidade e controle de acesso.
-- Cenários de gerenciamento de dispositivos.
-- Políticas de compliance planejadas e testadas quando viável.
-- Registro de testes e validações.
+**Implementações previstas:**
+- Estrutura de usuários e grupos no Microsoft Entra ID.
+- Atribuição de funções e permissões utilizando RBAC.
+- Configuração de políticas de acesso, quando houver licenciamento compatível.
+- Integração com Microsoft Intune, conforme disponibilidade de licenças.
+- Políticas de configuração e conformidade de dispositivos.
+- Análise e validação dos controles de acesso.
 
-**Alinhamento de estudos:** Microsoft MD-102.
+**Evidências técnicas:**
+- Estrutura de identidade configurada.
+- Matriz de permissões.
+- Políticas implementadas e seus resultados.
+- Demonstração do gerenciamento de dispositivos, quando disponível.
+- Testes de acesso e validação de segurança.
 
-### 5. Fase 03 — Cloud Infrastructure
+**Status:** Planned.
 
-**Objetivo:** desenvolver conhecimentos práticos em implantação, configuração e administração de infraestrutura no Azure.
+---
 
-**Escopo técnico:**
-- Azure Virtual Machines.
-- Virtual Networks e Subnets.
-- Network Security Groups.
-- Azure Storage.
-- Azure Backup.
-- Azure Monitor.
-- Resource Management.
-- RBAC.
-- PowerShell e automação.
+### Project 03 — Cloud Infrastructure Operations
 
-**Entregas esperadas:**
-- Arquitetura de infraestrutura documentada.
-- Recursos selecionados implantados.
-- Testes de conectividade e segurança.
-- Monitoramento e diagnóstico.
-- Registro de custos e procedimentos operacionais.
+**Objetivo:** provisionar, administrar e monitorar recursos computacionais e serviços de infraestrutura no Azure.
 
-**Alinhamento de estudos:** Microsoft AZ-104.
+**Cenário:** a organização precisa hospedar workloads na nuvem, administrar recursos e monitorar a disponibilidade e o desempenho do ambiente.
 
-### 6. Fase 04 — Integrated Environment
+**Implementações previstas:**
+- Provisionamento de máquinas virtuais.
+- Configuração de armazenamento.
+- Administração de sistemas operacionais.
+- Monitoramento de recursos com Azure Monitor.
+- Coleta e análise de logs.
+- Automação de tarefas administrativas utilizando PowerShell.
+- Troubleshooting de falhas de infraestrutura e conectividade.
 
-**Objetivo:** integrar os conhecimentos e componentes desenvolvidos nos módulos anteriores em um ambiente técnico coerente.
+**Evidências técnicas:**
+- Recursos provisionados e configurados.
+- Scripts PowerShell funcionais.
+- Configurações de monitoramento.
+- Testes operacionais.
+- Registros de troubleshooting e resolução de problemas.
 
-**Escopo técnico:**
-- Revisão da arquitetura geral.
-- Integração de identidade e infraestrutura.
-- Conectividade entre componentes.
-- Aplicação de controles de segurança.
-- Monitoramento e troubleshooting.
-- Validação operacional.
+**Status:** Planned.
 
-**Entregas esperadas:**
-- Arquitetura integrada documentada.
-- Evidências de implementação.
-- Testes funcionais.
-- Registro de problemas e soluções.
-- Documentação final do ambiente.
+---
 
-### 7. Dependências e critérios de evolução
+### Project 04 — Integrated Enterprise Environment
 
-A evolução entre as fases dependerá de:
+**Objetivo:** integrar os componentes desenvolvidos nos projetos anteriores em um ambiente corporativo coerente.
 
-1. Compreensão dos conceitos técnicos envolvidos.
-2. Definição dos requisitos da implementação.
-3. Avaliação de segurança e custos.
-4. Planejamento da solução.
-5. Execução e validação prática.
-6. Documentação dos resultados.
+**Cenário:** a organização precisa operar uma infraestrutura integrada, com conectividade, identidade, controle de acesso, recursos computacionais, segurança e monitoramento.
 
-As fases poderão ter atividades parcialmente sobrepostas quando houver justificativa técnica e dependências atendidas.
+**Implementações previstas:**
+- Integração entre rede e infraestrutura.
+- Integração entre identidade e controle de acesso.
+- Aplicação dos controles de segurança.
+- Monitoramento operacional.
+- Automação de tarefas recorrentes.
+- Testes integrados e troubleshooting.
+- Documentação da arquitetura final.
 
-### 8. Gestão de custos e segurança
+**Evidências técnicas:**
+- Arquitetura integrada.
+- Recursos e configurações funcionais.
+- Testes de operação e segurança.
+- Evidências de troubleshooting.
+- Documentação técnica final e resultados.
 
-Toda implantação no Azure deverá considerar:
+**Status:** Planned.
 
-- Necessidade real do recurso.
-- Estimativa de custos.
-- Região e dimensionamento.
-- Permissões e exposição de serviços.
-- Monitoramento de consumo.
-- Remoção de recursos temporários quando não forem mais necessários.
+---
 
-### 9. Critério de conclusão do projeto
+### Critérios de conclusão dos projetos
 
-O projeto será considerado concluído quando os módulos previstos tiverem sido desenvolvidos, documentados e validados de acordo com seus respectivos objetivos.
+Cada projeto será considerado concluído quando houver:
 
-**Status geral:** Planejamento e estruturação inicial.
+1. Requisitos técnicos definidos.
+2. Arquitetura planejada e justificada.
+3. Implementação realizada ou, quando necessário, simulada de forma claramente identificada.
+4. Configurações documentadas.
+5. Testes executados e resultados registrados.
+6. Problemas encontrados e soluções documentadas.
+7. Evidências técnicas organizadas no repositório.
+8. Avaliação de segurança e custos.
+
+### Princípios de execução
+
+- Priorizar implementações reais e verificáveis.
+- Utilizar recursos gratuitos ou de baixo custo sempre que possível.
+- Avaliar custos antes de provisionar recursos.
+- Não manter recursos pagos ativos sem necessidade.
+- Não utilizar dados, credenciais ou infraestrutura corporativa.
+- Documentar o que foi efetivamente implementado, sem declarar como concluído aquilo que não foi testado.
 
 ---
 
 ## 🇺🇸 English
 
-### 1. Purpose
+### Purpose
 
-This document defines the BS CloudLab development roadmap, including phases, priorities, dependencies, and completion criteria.
+This roadmap defines the evolution of BS CloudLab through hands-on technical projects. Each project is intended to demonstrate planning, implementation, configuration, administration, troubleshooting, and validation of cloud and IT infrastructure solutions.
 
-Development will follow an incremental approach, prioritizing technical understanding, practical implementation, and documentation.
+The primary goal is to build documented and reproducible technical solutions rather than produce theoretical learning material.
 
-### 2. General roadmap
+### Project 01 — Azure Infrastructure Foundation
 
-| Phase | Module | Status |
-|---|---|---|
-| 01 | Cloud Foundation | Planned |
-| 02 | Identity & Modern Workplace | Planned |
-| 03 | Cloud Infrastructure | Planned |
-| 04 | Integrated Environment | Planned |
+Design and implement the initial infrastructure foundation of an organization in Microsoft Azure.
 
-### 3. Phase 01 — Cloud Foundation
+**Key implementations:** resource organization, naming conventions, tagging, virtual networks, subnets, Network Security Groups, traffic rules, governance, and cost management.
 
-**Objective:** understand Cloud Computing fundamentals and establish the foundation for organization and governance in Microsoft Azure.
+**Technical evidence:** implemented network architecture, resource configurations, security rules, connectivity tests, and technical decisions.
 
-**Technical scope:**
-- Cloud Computing concepts.
-- IaaS, PaaS, and SaaS models.
-- Public, Private, and Hybrid Cloud.
-- Regions and Availability Zones.
-- Azure Resource Groups and Resource Manager.
-- Azure Virtual Network and Subnets.
-- Network Security Groups.
-- Azure Storage.
-- Security, governance, and cost management.
+**Status:** Planned.
 
-**Expected deliverables:**
-- Documentation of key concepts.
-- Initial architecture diagrams.
-- Azure resource organization planning.
-- Selected practical implementations and validations.
+### Project 02 — Identity & Endpoint Management
 
-**Learning alignment:** Microsoft AZ-900.
+Implement identity, access control, and endpoint management using Microsoft technologies.
 
-### 4. Phase 02 — Identity & Modern Workplace
+**Key implementations:** Microsoft Entra ID users and groups, RBAC, access policies, Microsoft Intune integration, device configuration, and compliance policies, subject to licensing availability.
 
-**Objective:** study identity, access, and device management in Microsoft environments.
+**Technical evidence:** identity structure, permission matrix, implemented policies, device management demonstrations, and access validation.
 
-**Technical scope:**
-- Microsoft Entra ID.
-- Users, groups, and roles.
-- Authentication and MFA.
-- Role-Based Access Control (RBAC).
-- Microsoft Intune.
-- Device Enrollment.
-- Device Compliance.
-- Endpoint Management.
-- Windows Autopilot.
+**Status:** Planned.
 
-**Expected deliverables:**
-- Identity and access management documentation.
-- Device management scenarios.
-- Planned and tested compliance policies, when feasible.
-- Recorded tests and validations.
+### Project 03 — Cloud Infrastructure Operations
 
-**Learning alignment:** Microsoft MD-102.
+Provision, administer, and monitor computing and infrastructure resources in Azure.
 
-### 5. Phase 03 — Cloud Infrastructure
+**Key implementations:** virtual machines, storage, operating system administration, Azure Monitor, log analysis, PowerShell automation, and infrastructure troubleshooting.
 
-**Objective:** develop practical skills in Azure infrastructure deployment, configuration, and administration.
+**Technical evidence:** provisioned resources, functional scripts, monitoring configurations, operational tests, and troubleshooting records.
 
-**Technical scope:**
-- Azure Virtual Machines.
-- Virtual Networks and Subnets.
-- Network Security Groups.
-- Azure Storage.
-- Azure Backup.
-- Azure Monitor.
-- Resource Management.
-- RBAC.
-- PowerShell and automation.
+**Status:** Planned.
 
-**Expected deliverables:**
-- Documented infrastructure architecture.
-- Selected deployed resources.
-- Connectivity and security testing.
-- Monitoring and troubleshooting.
-- Cost and operational procedure records.
+### Project 04 — Integrated Enterprise Environment
 
-**Learning alignment:** Microsoft AZ-104.
+Integrate the components developed in previous projects into a coherent enterprise environment.
 
-### 6. Phase 04 — Integrated Environment
+**Key implementations:** network and infrastructure integration, identity and access control, security, monitoring, automation, and integrated testing.
 
-**Objective:** integrate the knowledge and components developed in previous modules into a coherent technical environment.
+**Technical evidence:** integrated architecture, functional configurations, operational and security tests, troubleshooting records, and final technical documentation.
 
-**Technical scope:**
-- Overall architecture review.
-- Identity and infrastructure integration.
-- Component connectivity.
-- Security controls.
-- Monitoring and troubleshooting.
-- Operational validation.
+**Status:** Planned.
 
-**Expected deliverables:**
-- Documented integrated architecture.
-- Implementation evidence.
-- Functional tests.
-- Recorded issues and solutions.
-- Final environment documentation.
+### Project Completion Criteria
 
-### 7. Dependencies and progression criteria
+Each project must include defined requirements, justified architecture, implementation, configuration records, executed tests, documented troubleshooting, technical evidence, and security and cost assessments.
 
-Progression between phases will depend on:
-
-1. Understanding the relevant technical concepts.
-2. Defining implementation requirements.
-3. Assessing security and costs.
-4. Planning the solution.
-5. Executing and validating the implementation.
-6. Documenting the results.
-
-Phases may partially overlap when technically justified and when their dependencies are met.
-
-### 8. Cost management and security
-
-Every Azure deployment must consider:
-
-- Actual resource requirements.
-- Cost estimation.
-- Region and sizing.
-- Permissions and service exposure.
-- Consumption monitoring.
-- Removal of temporary resources when no longer needed.
-
-### 9. Project completion criteria
-
-The project will be considered complete when all planned modules have been developed, documented, and validated against their respective objectives.
-
-**Overall status:** Initial planning and foundation.
+**Execution principles:** prioritize verifiable implementations, control cloud costs, protect credentials and corporate information, and accurately distinguish implemented resources from planned or simulated components.
